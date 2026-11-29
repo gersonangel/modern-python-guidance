@@ -28,6 +28,18 @@ a skipped or errored check is not a pass.
 
 Keep it short on purpose: the skill already holds the details.
 
+Ready-to-copy versions of that block are in [`integrations/`](integrations/). Each tool reads it from a different place:
+
+| Tool | File | Put it in | Notes |
+|---|---|---|---|
+| Claude Code | [`integrations/claude/CLAUDE.md`](integrations/claude/CLAUDE.md) | `~/.claude/CLAUDE.md` (all projects) or `<project>/CLAUDE.md` | Loaded at session start. |
+| Codex | [`integrations/codex/AGENTS.md`](integrations/codex/AGENTS.md) | `~/.codex/AGENTS.md` (all projects) or `<project>/AGENTS.md` | A [reported bug](https://github.com/openai/codex/issues/8759) said the global file was not loaded in codex-cli 0.77.0; the project file is the safer choice. |
+| GitHub Copilot in VS Code | [`integrations/copilot/copilot-instructions.md`](integrations/copilot/copilot-instructions.md) | `<project>/.github/copilot-instructions.md` | Always-on, per workspace. |
+| GitHub Copilot in VS Code (user-level, Python files only) | [`integrations/copilot/python.instructions.md`](integrations/copilot/python.instructions.md) | `~/.copilot/instructions/python.instructions.md` | Has `applyTo: "**/*.py"`. Path taken from the VS Code docs; not verified here. |
+| GitHub Copilot CLI | [`integrations/copilot/copilot-instructions.md`](integrations/copilot/copilot-instructions.md) | `~/.copilot/copilot-instructions.md` | Does not apply to the chat inside VS Code. |
+
+Skills themselves are installed with `gh skill install OWNER/REPO modern-python-guidance --agent claude-code|codex|github-copilot --scope user`.
+
 ## What the evals showed (Nov 2026)
 
 7 test cases, each run once with and once without the skill, scored on 7-8 verifiable assertions per case. Code quality was equivalent in almost every case; the baseline model already writes modern Python for these tasks. The skill's measurable effect is process: it runs the gate, type-checks in strict mode, writes more tests, and states what was and was not verified, at roughly +25-80% time and tokens. The raw run outputs are kept locally and are not part of this repository.
