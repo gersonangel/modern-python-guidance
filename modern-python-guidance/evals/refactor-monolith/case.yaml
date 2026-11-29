@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: refactor-monolith
+expected_outcome: |
+  A modest, tested restructuring of a single-file app: pure logic extracted, storage isolated, dependencies injected, behavior preserved, no over-engineering.
+context:
+  scaffold_script: place-files.sh

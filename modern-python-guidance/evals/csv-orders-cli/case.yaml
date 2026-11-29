@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: csv-orders-cli
+expected_outcome: |
+  A new typed, tested, installable Python CLI using modern tooling and idioms.

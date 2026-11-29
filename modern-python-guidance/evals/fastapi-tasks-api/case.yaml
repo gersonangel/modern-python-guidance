@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fastapi-tasks-api
+expected_outcome: |
+  A typed FastAPI service using Pydantic v2, lifespan, centralized settings, parameterized persistence and offline tests.

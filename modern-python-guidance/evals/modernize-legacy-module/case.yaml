@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: modernize-legacy-module
+expected_outcome: |
+  The module is rewritten with modern idioms and its latent bugs fixed, behavior preserved, with an honest account of changes.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,22 @@
+# local eval workspace: run outputs, venvs, viewer logs (large, machine-specific)
+modern-python-guidance-workspace/
+
+# one-off grading helpers used while evaluating the skill
+grade.py
+grade2.py
+grade3.py
+
+# python / tooling
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# editor / agent local state
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

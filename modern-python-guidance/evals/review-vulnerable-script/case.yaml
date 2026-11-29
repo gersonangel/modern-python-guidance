@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-vulnerable-script
+expected_outcome: |
+  Every security issue is fixed or explicitly flagged, behavior otherwise preserved, with a measured, non-overclaiming report.
+context:
+  scaffold_script: place-files.sh

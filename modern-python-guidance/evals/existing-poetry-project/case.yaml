@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: existing-poetry-project
+expected_outcome: |
+  A new function added in the project's existing conventions (Poetry, mypy, black, Python >=3.10) without migrating tooling or using syntax newer than the project's floor.
+context:
+  scaffold_script: place-files.sh
